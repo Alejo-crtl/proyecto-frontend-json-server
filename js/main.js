@@ -3,13 +3,13 @@
 function mensajePorEstado(status) {
   switch (status) {
     case 200:
-      return 'Operación exitosa.';
+      return '200 OK - Operación exitosa.';
     case 201:
-      return 'Registro creado correctamente.';
+      return '201 Created - Registro creado correctamente.';
     case 404:
-      return 'El recurso solicitado no existe.';
+      return '404 Not Found - El recurso solicitado no existe.';
     case 500:
-      return 'Error interno del servidor.';
+      return '500 Internal Server Error - Error interno del servidor.';
     default:
       return 'Ocurrió un error inesperado.';
   }
@@ -17,10 +17,13 @@ function mensajePorEstado(status) {
 
 /* ==================== APRENDICES ==================== */
 
-async function cargarAprendices() {
+async function cargarAprendices(mostrarExito = false) {
   try {
     const aprendices = await getAprendices();
     renderTablaAprendices(aprendices);
+    if (mostrarExito) {
+      mostrarMensaje(mensajePorEstado(200), 'exito');
+    }
   } catch (e) {
     mostrarMensaje(mensajePorEstado(e.status), 'error');
   }
@@ -170,7 +173,7 @@ async function probar404() {
 /* ==================== INICIALIZACIÓN ==================== */
 
 document.addEventListener('DOMContentLoaded', () => {
-  cargarAprendices();
+  cargarAprendices(true);
   cargarOfertaAcademica();
   cargarDatosParaMatricula();
   cargarCalificaciones();

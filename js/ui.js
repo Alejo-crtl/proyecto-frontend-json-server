@@ -58,10 +58,10 @@ function renderTablaAprendices(aprendices) {
       <td>${esc(a.ciudad)}</td>
       <td>${esc(a.estado)}</td>
       <td>
-        <button type="button" class="btn-estado" data-id="${esc(a.id)}" data-estado="${esc(a.estado)}">
+        <button type="button" class="btn-accion btn-estado" data-id="${esc(a.id)}" data-estado="${esc(a.estado)}">
           Cambiar Estado
         </button>
-        <button type="button" class="btn-eliminar" data-id="${esc(a.id)}">
+        <button type="button" class="btn-accion btn-eliminar" data-id="${esc(a.id)}">
           Eliminar
         </button>
       </td>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gestión Académica - Cliente json-server</title>
+    <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body>
+
+    <header>
+        <h1>Gestión Académica</h1>
+        <p>Cliente frontend que consume la API REST simulada con json-server</p>
+    </header>
+
+    <div id="mensajes" class="mensajes" aria-live="polite"></div>
+
+    <main>
+
+        <!-- ==================== APRENDICES ==================== -->
+        <section id="seccion-aprendices">
+            <h2>Aprendices</h2>
+
+            <form id="form-aprendiz" class="formulario">
+                <h3>Registrar aprendiz</h3>
+
+                <label for="input-documento">Documento</label>
+                <input type="text" id="input-documento" name="documento" required />
+
+                <label for="input-nombres">Nombres</label>
+                <input type="text" id="input-nombres" name="nombres" required />
+
+                <label for="input-apellidos">Apellidos</label>
+                <input type="text" id="input-apellidos" name="apellidos" required />
+
+                <label for="input-correo">Correo</label>
+                <input type="email" id="input-correo" name="correo" required />
+
+                <label for="input-telefono">Teléfono</label>
+                <input type="tel" id="input-telefono" name="telefono" required />
+
+                <label for="input-fechaNacimiento">Fecha de nacimiento</label>
+                <input type="date" id="input-fechaNacimiento" name="fechaNacimiento" required />
+
+                <label for="input-ciudad">Ciudad</label>
+                <input type="text" id="input-ciudad" name="ciudad" required />
+
+                <label for="input-estado">Estado</label>
+                <select id="input-estado" name="estado">
+                    <option value="Activo">Activo</option>
+                    <option value="Inactivo">Inactivo</option>
+                </select>
+
+                <button type="submit">Registrar</button>
+            </form>
+
+            <table class="tabla">
+                <thead>
+                    <tr>
+                        <th>Documento</th>
+                        <th>Nombre completo</th>
+                        <th>Ciudad</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tabla-aprendices"></tbody>
+            </table>
+
+            <div style="margin-top: 1rem;">
+                <button type="button" id="btn-probar-404" class="btn-accion btn-info">
+                    Probar consulta inexistente (404)
+                </button>
+            </div>
+        </section>
+
+
+        <!-- ==================== OFERTA ACADÉMICA ==================== -->
+        <section id="seccion-oferta">
+            <h2>Oferta Académica</h2>
+
+            <h3>Cursos</h3>
+            <table class="tabla">
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Descripción</th>
+                        <th>Intensidad horaria</th>
+                        <th>Instructor</th>
+                        <th>Estado</th>
+                    </tr>
+                </thead>
+                <tbody id="tabla-cursos"></tbody>
+            </table>
+
+            <h3>Programas</h3>
+            <table class="tabla">
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Código</th>
+                        <th>Nivel</th>
+                        <th>Duración (meses)</th>
+                        <th>Estado</th>
+                    </tr>
+                </thead>
+                <tbody id="tabla-programas"></tbody>
+            </table>
+        </section>
+
+        <!-- ==================== MATRÍCULAS ==================== -->
+        <section id="seccion-matriculas">
+            <h2>Matrículas</h2>
+
+            <form id="form-matricula" class="formulario">
+                <h3>Registrar matrícula</h3>
+
+                <label for="select-aprendiz">Aprendiz</label>
+                <select id="select-aprendiz" name="aprendizId" required>
+                    <option value="">-- Seleccione --</option>
+                </select>
+
+                <label for="select-curso">Curso</label>
+                <select id="select-curso" name="cursoId" required>
+                    <option value="">-- Seleccione --</option>
+                </select>
+
+                <button type="submit">Matricular</button>
+            </form>
+        </section>
+
+        <!-- ==================== HISTORIAL DE NOTAS ==================== -->
+        <section id="seccion-notas">
+            <h2>Historial de Notas</h2>
+
+            <table class="tabla">
+                <thead>
+                    <tr>
+                        <th>Aprendiz</th>
+                        <th>Curso</th>
+                        <th>Nota</th>
+                        <th>Observación</th>
+                        <th>Fecha</th>
+                    </tr>
+                </thead>
+                <tbody id="tabla-calificaciones"></tbody>
+            </table>
+        </section>
+
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>
