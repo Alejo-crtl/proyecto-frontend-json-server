@@ -1,0 +1,185 @@
+/* ===== Reset ligero ===== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    background: #f4f6f8;
+    color: #222;
+    line-height: 1.5;
+    padding: 1.5rem;
+}
+
+header {
+    margin-bottom: 1.5rem;
+}
+
+header h1 {
+    font-size: 1.6rem;
+    color: #1a3d6d;
+}
+
+header p {
+    color: #555;
+    font-size: 0.95rem;
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+section {
+    background: #fff;
+    border-radius: 8px;
+    padding: 1.25rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+section h2 {
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+    border-bottom: 2px solid #e1e6eb;
+    padding-bottom: 0.5rem;
+    color: #1a3d6d;
+}
+
+section h3 {
+    font-size: 1rem;
+    margin: 1rem 0 0.5rem;
+    color: #333;
+}
+
+/* ===== Formularios ===== */
+.formulario {
+    display: grid;
+    gap: 0.5rem;
+    max-width: 420px;
+    margin-bottom: 1.5rem;
+}
+
+.formulario label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #444;
+}
+
+.formulario input,
+.formulario select {
+    padding: 0.5rem;
+    border: 1px solid #c7ced6;
+    border-radius: 4px;
+    font-size: 0.95rem;
+}
+
+.formulario button {
+    margin-top: 0.75rem;
+    padding: 0.55rem 1rem;
+    background: #1a3d6d;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.95rem;
+}
+
+.formulario button:hover {
+    background: #142f55;
+}
+
+/* ===== Tablas ===== */
+.tabla {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+}
+
+.tabla th,
+.tabla td {
+    text-align: left;
+    padding: 0.5rem 0.6rem;
+    border-bottom: 1px solid #e1e6eb;
+}
+
+.tabla thead th {
+    background: #eef2f7;
+    font-weight: 600;
+    color: #1a3d6d;
+}
+
+.tabla tbody tr:hover {
+    background: #f7f9fb;
+}
+
+/* ===== Zona de mensajes (retroalimentación HTTP) ===== */
+.mensajes {
+    min-height: 1.5rem;
+    margin-bottom: 1rem;
+    font-size: 0.95rem;
+}
+
+.mensajes.exito,
+.mensajes.error,
+.mensajes.info {
+    padding: 0.6rem 0.9rem;
+    border-radius: 4px;
+    border-left: 4px solid transparent;
+}
+
+.mensajes.exito {
+    background: #e6f4ea;
+    border-left-color: #2e7d32;
+    color: #1b5e20;
+}
+
+.mensajes.error {
+    background: #fdecea;
+    border-left-color: #c62828;
+    color: #8e1b1b;
+}
+
+.mensajes.info {
+    background: #e8f0fe;
+    border-left-color: #1565c0;
+    color: #0d3c7a;
+}
+
+.btn-info {
+    background: #1565c0;
+    color: #fff;
+    padding: 0.4rem 0.8rem;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+/* ===== Resaltado de notas bajas (< 3.0) ===== */
+.nota-baja {
+    background: #fdecea;
+    color: #8e1b1b;
+    font-weight: 700;
+}
+
+/* ===== Botones de acción en tablas ===== */
+.btn-accion {
+    padding: 0.3rem 0.6rem;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    margin-right: 0.3rem;
+}
+
+.btn-estado {
+    background: #ffb300;
+    color: #3a2a00;
+}
+
+.btn-eliminar {
+    background: #c62828;
+    color: #fff;
+}
