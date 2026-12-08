@@ -19,5 +19,19 @@ programas, aprendices, instructores, cursos, matriculas, calificaciones.
 - `index.html` — vista
 - `db.json` — persistencia
 
-## Capturas
-(pendiente: agregar capturas de la app y de los logs del servidor)
+## Capturas y Evidencias
+
+### 1. Aplicación Cliente en Ejecución (Navegador)
+Interfaz web consumiendo la API REST de `json-server` con retroalimentación HTTP (`200 OK`) y listado de aprendices, oferta académica, matrículas e historial de notas:
+
+![Aplicación cliente en el navegador](capturas/cliente-web.png)
+
+### 2. Logs de Actividad del Servidor (`json-server` en puerto 3000)
+Registro en consola de las peticiones `GET`, `POST`, `PATCH` y la prueba controlada de `404 Not Found`:
+
+![Logs del servidor json-server](capturas/logs-servidor.png)
+
+### 3. Persistencia Verificada en `db.json`
+Confirmación de que los registros creados (`POST`) y modificados (`PATCH`) desde el cliente se persisten correctamente en `db.json`:
+
+![Persistencia en db.json](capturas/persistencia-db.png)

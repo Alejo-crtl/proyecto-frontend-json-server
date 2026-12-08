@@ -50,6 +50,17 @@
       "fechaNacimiento": "2004-01-10",
       "ciudad": "Neiva",
       "estado": "Inactivo"
+    },
+    {
+      "nombres": "Sofía Valentina",
+      "ciudad": "Neiva",
+      "telefono": "3157778899",
+      "correo": "sofia.mendoza@example.com",
+      "fechaNacimiento": "2003-09-12",
+      "apellidos": "Mendoza Castro",
+      "estado": "Inactivo",
+      "documento": "1009998887",
+      "id": "-D_hF2vkzew"
     }
   ],
   "instructores": [
