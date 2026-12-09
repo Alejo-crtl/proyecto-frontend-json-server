@@ -179,7 +179,51 @@ section h3 {
     color: #3a2a00;
 }
 
+.btn-editar {
+    background: #1565c0;
+    color: #fff;
+}
+
 .btn-eliminar {
     background: #c62828;
     color: #fff;
+}
+
+.form-acciones {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.formulario button.btn-secundario {
+    background: #6c757d;
+}
+
+.formulario button.btn-secundario:hover {
+    background: #545b62;
+}
+
+.oculto {
+    display: none;
+}
+
+.nav-secciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+}
+
+.nav-secciones a {
+    text-decoration: none;
+    background: #e8f0fe;
+    color: #1a3d6d;
+    padding: 0.3rem 0.7rem;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.nav-secciones a:hover {
+    background: #d2e3fc;
 }

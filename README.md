@@ -2,8 +2,14 @@
 
 Cliente web (HTML, CSS, JavaScript) que consume una API REST simulada con json-server.
 
-## Colecciones
-programas, aprendices, instructores, cursos, matriculas, calificaciones.
+## Colecciones (CRUD Completo)
+Todas las colecciones cuentan con operaciones completas de **Crear (`POST`)**, **Listar (`GET`)**, **Editar/Actualizar (`PATCH`)** y **Eliminar (`DELETE` / borrado lógico en aprendices)**:
+- `aprendices` (crear, listar, editar, cambiar estado, eliminar)
+- `instructores` (crear, listar, editar, eliminar)
+- `programas` (crear, listar, editar, eliminar)
+- `cursos` (crear, listar, editar, eliminar)
+- `matriculas` (crear, listar, editar, eliminar)
+- `calificaciones` (crear, listar, editar, eliminar)
 
 ## Cómo ejecutar
 
