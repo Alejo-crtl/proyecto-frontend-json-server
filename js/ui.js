@@ -95,6 +95,25 @@ function limpiarFormularioAprendiz() {
   });
 }
 
+function renderBadgeEstado(estado) {
+  const texto = typeof estado === 'boolean' ? (estado ? 'Activo' : 'Inactivo') : String(estado ?? '');
+  const normalizado = texto.toLowerCase();
+  let clase = 'badge-info';
+  if (['activo', 'disponible', 'matriculado'].includes(normalizado)) {
+    clase = 'badge-ok';
+  } else if (['inactivo', 'no disponible', 'retirado'].includes(normalizado)) {
+    clase = 'badge-inactivo';
+  }
+  return `<span class="badge ${clase}">${esc(texto)}</span>`;
+}
+
+function actualizarContadoresTabs(conteos) {
+  Object.entries(conteos).forEach(([clave, valor]) => {
+    const el = document.getElementById(`count-${clave}`);
+    if (el) el.textContent = String(valor);
+  });
+}
+
 function renderTablaAprendices(aprendices) {
   const tbody = document.getElementById('tabla-aprendices');
   if (!tbody) return;
@@ -105,7 +124,7 @@ function renderTablaAprendices(aprendices) {
       <td>${esc(a.nombres)} ${esc(a.apellidos)}</td>
       <td>${esc(a.correo)}</td>
       <td>${esc(a.ciudad)}</td>
-      <td>${esc(a.estado)}</td>
+      <td>${renderBadgeEstado(a.estado)}</td>
       <td>
         <button type="button" class="btn-accion btn-editar" data-id="${esc(a.id)}">Editar</button>
         <button type="button" class="btn-accion btn-estado" data-id="${esc(a.id)}" data-estado="${esc(a.estado)}">
@@ -177,7 +196,7 @@ function renderTablaInstructores(instructores) {
         <td>${esc(i.nombres)} ${esc(i.apellidos)}</td>
         <td>${esc(i.correo)}</td>
         <td>${esc(i.especialidad)}</td>
-        <td>${esc(estadoTexto)}</td>
+        <td>${renderBadgeEstado(i.estado)}</td>
         <td>
           <button type="button" class="btn-accion btn-editar" data-id="${esc(i.id)}">Editar</button>
           <button type="button" class="btn-accion btn-eliminar" data-id="${esc(i.id)}">Eliminar</button>
@@ -263,7 +282,7 @@ function renderTablaProgramas(programas) {
         <td>${esc(programa.codigo)}</td>
         <td>${esc(programa.nivel)}</td>
         <td>${esc(programa.duracion)}</td>
-        <td>${esc(estadoTexto)}</td>
+        <td>${renderBadgeEstado(programa.estado)}</td>
         <td>
           <button type="button" class="btn-accion btn-editar" data-id="${esc(programa.id)}">Editar</button>
           <button type="button" class="btn-accion btn-eliminar" data-id="${esc(programa.id)}">Eliminar</button>
@@ -341,7 +360,7 @@ function renderTablaCursos(cursos, instructores) {
         <td>${esc(curso.descripcion)}</td>
         <td>${esc(intensidad)}</td>
         <td>${esc(nombreInstructor)}</td>
-        <td>${esc(curso.estado)}</td>
+        <td>${renderBadgeEstado(curso.estado)}</td>
         <td>
           <button type="button" class="btn-accion btn-editar" data-id="${esc(curso.id)}">Editar</button>
           <button type="button" class="btn-accion btn-eliminar" data-id="${esc(curso.id)}">Eliminar</button>
@@ -441,7 +460,7 @@ function renderTablaMatriculas(matriculas, aprendices, cursos) {
         <td>${esc(nombreAprendiz)}</td>
         <td>${esc(nombreCurso)}</td>
         <td>${esc(m.fechaMatricula)}</td>
-        <td>${esc(m.estado)}</td>
+        <td>${renderBadgeEstado(m.estado)}</td>
         <td>
           <button type="button" class="btn-accion btn-editar" data-id="${esc(m.id)}">Editar</button>
           <button type="button" class="btn-accion btn-eliminar" data-id="${esc(m.id)}">Eliminar</button>

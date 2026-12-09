@@ -4,345 +4,408 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Gestión Académica - CRUD Completo json-server</title>
+    <title>Gestión Académica - CRUD Completo</title>
     <link rel="stylesheet" href="css/styles.css" />
 </head>
 
 <body>
 
-    <header>
-        <h1>Gestión Académica</h1>
-        <p>Cliente frontend CRUD completo que consume la API REST simulada con json-server</p>
-        <nav class="nav-secciones">
-            <a href="#seccion-aprendices">Aprendices</a>
-            <a href="#seccion-instructores">Instructores</a>
-            <a href="#seccion-programas">Programas</a>
-            <a href="#seccion-cursos">Cursos</a>
-            <a href="#seccion-matriculas">Matrículas</a>
-            <a href="#seccion-notas">Calificaciones</a>
-        </nav>
-    </header>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="header-info">
+                <h1>Gestión Académica</h1>
+                <p>Panel de administración CRUD conectado a API REST (json-server)</p>
+            </div>
+            <nav class="nav-tabs" role="tablist" aria-label="Módulos del sistema">
+                <button type="button" class="tab-btn activo" data-tab="seccion-aprendices">Aprendices <span class="tab-badge" id="count-aprendices">0</span></button>
+                <button type="button" class="tab-btn" data-tab="seccion-instructores">Instructores <span class="tab-badge" id="count-instructores">0</span></button>
+                <button type="button" class="tab-btn" data-tab="seccion-programas">Programas <span class="tab-badge" id="count-programas">0</span></button>
+                <button type="button" class="tab-btn" data-tab="seccion-cursos">Cursos <span class="tab-badge" id="count-cursos">0</span></button>
+                <button type="button" class="tab-btn" data-tab="seccion-matriculas">Matrículas <span class="tab-badge" id="count-matriculas">0</span></button>
+                <button type="button" class="tab-btn" data-tab="seccion-notas">Calificaciones <span class="tab-badge" id="count-calificaciones">0</span></button>
+            </nav>
+        </header>
 
-    <div id="mensajes" class="mensajes" aria-live="polite"></div>
+        <div id="mensajes" class="mensajes" aria-live="polite"></div>
 
-    <main>
+        <main>
 
-        <!-- ==================== APRENDICES ==================== -->
-        <section id="seccion-aprendices">
-            <h2>Aprendices</h2>
-
-            <form id="form-aprendiz" class="formulario">
-                <h3 id="titulo-form-aprendiz">Registrar aprendiz</h3>
-                <input type="hidden" id="input-aprendiz-id" />
-
-                <label for="input-documento">Documento</label>
-                <input type="text" id="input-documento" name="documento" required />
-
-                <label for="input-nombres">Nombres</label>
-                <input type="text" id="input-nombres" name="nombres" required />
-
-                <label for="input-apellidos">Apellidos</label>
-                <input type="text" id="input-apellidos" name="apellidos" required />
-
-                <label for="input-correo">Correo</label>
-                <input type="email" id="input-correo" name="correo" required />
-
-                <label for="input-telefono">Teléfono</label>
-                <input type="tel" id="input-telefono" name="telefono" required />
-
-                <label for="input-fechaNacimiento">Fecha de nacimiento</label>
-                <input type="date" id="input-fechaNacimiento" name="fechaNacimiento" required />
-
-                <label for="input-ciudad">Ciudad</label>
-                <input type="text" id="input-ciudad" name="ciudad" required />
-
-                <label for="input-estado">Estado</label>
-                <select id="input-estado" name="estado">
-                    <option value="Activo">Activo</option>
-                    <option value="Inactivo">Inactivo</option>
-                </select>
-
-                <div class="form-acciones">
-                    <button type="submit" id="btn-submit-aprendiz">Registrar</button>
-                    <button type="button" id="btn-cancelar-aprendiz" class="btn-secundario oculto">Cancelar</button>
+            <!-- ==================== APRENDICES ==================== -->
+            <section id="seccion-aprendices" class="tab-panel activo">
+                <div class="section-header">
+                    <h2>Aprendices</h2>
+                    <button type="button" id="btn-probar-404" class="btn-accion btn-info">
+                        Probar 404
+                    </button>
                 </div>
-            </form>
 
-            <div class="tabla-responsive">
-                <table class="tabla">
-                    <thead>
-                        <tr>
-                            <th>Documento</th>
-                            <th>Nombre completo</th>
-                            <th>Correo</th>
-                            <th>Ciudad</th>
-                            <th>Estado</th>
-                            <th>Acciones</th>
-                        </tr>
-                    </thead>
-                    <tbody id="tabla-aprendices"></tbody>
-                </table>
-            </div>
+                <form id="form-aprendiz" class="formulario">
+                    <h3 id="titulo-form-aprendiz" class="form-titulo">Registrar aprendiz</h3>
+                    <input type="hidden" id="input-aprendiz-id" />
 
-            <div style="margin-top: 1rem;">
-                <button type="button" id="btn-probar-404" class="btn-accion btn-info">
-                    Probar consulta inexistente (404)
-                </button>
-            </div>
-        </section>
+                    <div class="form-grid">
+                        <div class="campo">
+                            <label for="input-documento">Documento</label>
+                            <input type="text" id="input-documento" name="documento" placeholder="Ej. 1001234567" required />
+                        </div>
+                        <div class="campo">
+                            <label for="input-nombres">Nombres</label>
+                            <input type="text" id="input-nombres" name="nombres" placeholder="Ej. Juan David" required />
+                        </div>
+                        <div class="campo">
+                            <label for="input-apellidos">Apellidos</label>
+                            <input type="text" id="input-apellidos" name="apellidos" placeholder="Ej. Pérez López" required />
+                        </div>
+                        <div class="campo">
+                            <label for="input-correo">Correo</label>
+                            <input type="email" id="input-correo" name="correo" placeholder="correo@ejemplo.com" required />
+                        </div>
+                        <div class="campo">
+                            <label for="input-telefono">Teléfono</label>
+                            <input type="tel" id="input-telefono" name="telefono" placeholder="Ej. 3001234567" required />
+                        </div>
+                        <div class="campo">
+                            <label for="input-fechaNacimiento">Fecha de nacimiento (14-100 años)</label>
+                            <input type="date" id="input-fechaNacimiento" name="fechaNacimiento" required />
+                        </div>
+                        <div class="campo">
+                            <label for="input-ciudad">Ciudad</label>
+                            <input type="text" id="input-ciudad" name="ciudad" placeholder="Ej. Neiva" required />
+                        </div>
+                        <div class="campo">
+                            <label for="input-estado">Estado</label>
+                            <select id="input-estado" name="estado">
+                                <option value="Activo">Activo</option>
+                                <option value="Inactivo">Inactivo</option>
+                            </select>
+                        </div>
+                    </div>
 
-        <!-- ==================== INSTRUCTORES ==================== -->
-        <section id="seccion-instructores">
-            <h2>Instructores</h2>
+                    <div class="form-acciones">
+                        <button type="submit" id="btn-submit-aprendiz">Registrar</button>
+                        <button type="button" id="btn-cancelar-aprendiz" class="btn-secundario oculto">Cancelar</button>
+                    </div>
+                </form>
 
-            <form id="form-instructor" class="formulario">
-                <h3 id="titulo-form-instructor">Registrar instructor</h3>
-                <input type="hidden" id="input-instructor-id" />
-
-                <label for="input-inst-documento">Documento</label>
-                <input type="text" id="input-inst-documento" name="documento" required />
-
-                <label for="input-inst-nombres">Nombres</label>
-                <input type="text" id="input-inst-nombres" name="nombres" required />
-
-                <label for="input-inst-apellidos">Apellidos</label>
-                <input type="text" id="input-inst-apellidos" name="apellidos" required />
-
-                <label for="input-inst-correo">Correo</label>
-                <input type="email" id="input-inst-correo" name="correo" required />
-
-                <label for="input-inst-especialidad">Especialidad</label>
-                <input type="text" id="input-inst-especialidad" name="especialidad" required />
-
-                <label for="input-inst-estado">Estado</label>
-                <select id="input-inst-estado" name="estado">
-                    <option value="true">Activo</option>
-                    <option value="false">Inactivo</option>
-                </select>
-
-                <div class="form-acciones">
-                    <button type="submit" id="btn-submit-instructor">Registrar</button>
-                    <button type="button" id="btn-cancelar-instructor" class="btn-secundario oculto">Cancelar</button>
+                <div class="tabla-responsive">
+                    <table class="tabla">
+                        <thead>
+                            <tr>
+                                <th>Documento</th>
+                                <th>Nombre completo</th>
+                                <th>Correo</th>
+                                <th>Ciudad</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla-aprendices"></tbody>
+                    </table>
                 </div>
-            </form>
+            </section>
 
-            <div class="tabla-responsive">
-                <table class="tabla">
-                    <thead>
-                        <tr>
-                            <th>Documento</th>
-                            <th>Nombre completo</th>
-                            <th>Correo</th>
-                            <th>Especialidad</th>
-                            <th>Estado</th>
-                            <th>Acciones</th>
-                        </tr>
-                    </thead>
-                    <tbody id="tabla-instructores"></tbody>
-                </table>
-            </div>
-        </section>
-
-        <!-- ==================== PROGRAMAS ==================== -->
-        <section id="seccion-programas">
-            <h2>Programas</h2>
-
-            <form id="form-programa" class="formulario">
-                <h3 id="titulo-form-programa">Registrar programa</h3>
-                <input type="hidden" id="input-programa-id" />
-
-                <label for="input-prog-nombre">Nombre</label>
-                <input type="text" id="input-prog-nombre" name="nombre" required />
-
-                <label for="input-prog-codigo">Código</label>
-                <input type="text" id="input-prog-codigo" name="codigo" required />
-
-                <label for="input-prog-nivel">Nivel</label>
-                <select id="input-prog-nivel" name="nivel" required>
-                    <option value="Técnico">Técnico</option>
-                    <option value="Tecnólogo">Tecnólogo</option>
-                    <option value="Especialización">Especialización</option>
-                </select>
-
-                <label for="input-prog-duracion">Duración (meses)</label>
-                <input type="number" id="input-prog-duracion" name="duracion" min="1" required />
-
-                <label for="input-prog-estado">Estado</label>
-                <select id="input-prog-estado" name="estado">
-                    <option value="true">Activo</option>
-                    <option value="false">Inactivo</option>
-                </select>
-
-                <div class="form-acciones">
-                    <button type="submit" id="btn-submit-programa">Registrar</button>
-                    <button type="button" id="btn-cancelar-programa" class="btn-secundario oculto">Cancelar</button>
+            <!-- ==================== INSTRUCTORES ==================== -->
+            <section id="seccion-instructores" class="tab-panel">
+                <div class="section-header">
+                    <h2>Instructores</h2>
                 </div>
-            </form>
 
-            <div class="tabla-responsive">
-                <table class="tabla">
-                    <thead>
-                        <tr>
-                            <th>Nombre</th>
-                            <th>Código</th>
-                            <th>Nivel</th>
-                            <th>Duración (meses)</th>
-                            <th>Estado</th>
-                            <th>Acciones</th>
-                        </tr>
-                    </thead>
-                    <tbody id="tabla-programas"></tbody>
-                </table>
-            </div>
-        </section>
+                <form id="form-instructor" class="formulario">
+                    <h3 id="titulo-form-instructor" class="form-titulo">Registrar instructor</h3>
+                    <input type="hidden" id="input-instructor-id" />
 
-        <!-- ==================== CURSOS ==================== -->
-        <section id="seccion-cursos">
-            <h2>Cursos</h2>
+                    <div class="form-grid">
+                        <div class="campo">
+                            <label for="input-inst-documento">Documento</label>
+                            <input type="text" id="input-inst-documento" name="documento" placeholder="Ej. 12345678" required />
+                        </div>
+                        <div class="campo">
+                            <label for="input-inst-nombres">Nombres</label>
+                            <input type="text" id="input-inst-nombres" name="nombres" placeholder="Ej. Carlos" required />
+                        </div>
+                        <div class="campo">
+                            <label for="input-inst-apellidos">Apellidos</label>
+                            <input type="text" id="input-inst-apellidos" name="apellidos" placeholder="Ej. Ramírez" required />
+                        </div>
+                        <div class="campo">
+                            <label for="input-inst-correo">Correo</label>
+                            <input type="email" id="input-inst-correo" name="correo" placeholder="correo@ejemplo.com" required />
+                        </div>
+                        <div class="campo">
+                            <label for="input-inst-especialidad">Especialidad</label>
+                            <input type="text" id="input-inst-especialidad" name="especialidad" placeholder="Ej. Desarrollo de Software" required />
+                        </div>
+                        <div class="campo">
+                            <label for="input-inst-estado">Estado</label>
+                            <select id="input-inst-estado" name="estado">
+                                <option value="true">Activo</option>
+                                <option value="false">Inactivo</option>
+                            </select>
+                        </div>
+                    </div>
 
-            <form id="form-curso" class="formulario">
-                <h3 id="titulo-form-curso">Registrar curso</h3>
-                <input type="hidden" id="input-curso-id" />
+                    <div class="form-acciones">
+                        <button type="submit" id="btn-submit-instructor">Registrar</button>
+                        <button type="button" id="btn-cancelar-instructor" class="btn-secundario oculto">Cancelar</button>
+                    </div>
+                </form>
 
-                <label for="input-curso-nombre">Nombre</label>
-                <input type="text" id="input-curso-nombre" name="nombre" required />
-
-                <label for="input-curso-descripcion">Descripción</label>
-                <input type="text" id="input-curso-descripcion" name="descripcion" required />
-
-                <label for="input-curso-horas">Intensidad horaria (horas)</label>
-                <input type="number" id="input-curso-horas" name="horas" min="1" required />
-
-                <label for="select-curso-instructor">Instructor</label>
-                <select id="select-curso-instructor" name="instructorId" required>
-                    <option value="">-- Seleccione --</option>
-                </select>
-
-                <label for="input-curso-estado">Estado</label>
-                <select id="input-curso-estado" name="estado">
-                    <option value="Disponible">Disponible</option>
-                    <option value="No disponible">No disponible</option>
-                </select>
-
-                <div class="form-acciones">
-                    <button type="submit" id="btn-submit-curso">Registrar</button>
-                    <button type="button" id="btn-cancelar-curso" class="btn-secundario oculto">Cancelar</button>
+                <div class="tabla-responsive">
+                    <table class="tabla">
+                        <thead>
+                            <tr>
+                                <th>Documento</th>
+                                <th>Nombre completo</th>
+                                <th>Correo</th>
+                                <th>Especialidad</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla-instructores"></tbody>
+                    </table>
                 </div>
-            </form>
+            </section>
 
-            <div class="tabla-responsive">
-                <table class="tabla">
-                    <thead>
-                        <tr>
-                            <th>Nombre</th>
-                            <th>Descripción</th>
-                            <th>Intensidad horaria</th>
-                            <th>Instructor</th>
-                            <th>Estado</th>
-                            <th>Acciones</th>
-                        </tr>
-                    </thead>
-                    <tbody id="tabla-cursos"></tbody>
-                </table>
-            </div>
-        </section>
-
-        <!-- ==================== MATRÍCULAS ==================== -->
-        <section id="seccion-matriculas">
-            <h2>Matrículas</h2>
-
-            <form id="form-matricula" class="formulario">
-                <h3 id="titulo-form-matricula">Registrar matrícula</h3>
-                <input type="hidden" id="input-matricula-id" />
-
-                <label for="select-aprendiz">Aprendiz</label>
-                <select id="select-aprendiz" name="aprendizId" required>
-                    <option value="">-- Seleccione --</option>
-                </select>
-
-                <label for="select-curso">Curso</label>
-                <select id="select-curso" name="cursoId" required>
-                    <option value="">-- Seleccione --</option>
-                </select>
-
-                <label for="input-matricula-fecha">Fecha de matrícula</label>
-                <input type="date" id="input-matricula-fecha" name="fechaMatricula" required />
-
-                <label for="input-matricula-estado">Estado</label>
-                <select id="input-matricula-estado" name="estado">
-                    <option value="Matriculado">Matriculado</option>
-                    <option value="Retirado">Retirado</option>
-                    <option value="Finalizado">Finalizado</option>
-                </select>
-
-                <div class="form-acciones">
-                    <button type="submit" id="btn-submit-matricula">Matricular</button>
-                    <button type="button" id="btn-cancelar-matricula" class="btn-secundario oculto">Cancelar</button>
+            <!-- ==================== PROGRAMAS ==================== -->
+            <section id="seccion-programas" class="tab-panel">
+                <div class="section-header">
+                    <h2>Programas</h2>
                 </div>
-            </form>
 
-            <div class="tabla-responsive">
-                <table class="tabla">
-                    <thead>
-                        <tr>
-                            <th>Aprendiz</th>
-                            <th>Curso</th>
-                            <th>Fecha de matrícula</th>
-                            <th>Estado</th>
-                            <th>Acciones</th>
-                        </tr>
-                    </thead>
-                    <tbody id="tabla-matriculas"></tbody>
-                </table>
-            </div>
-        </section>
+                <form id="form-programa" class="formulario">
+                    <h3 id="titulo-form-programa" class="form-titulo">Registrar programa</h3>
+                    <input type="hidden" id="input-programa-id" />
 
-        <!-- ==================== CALIFICACIONES ==================== -->
-        <section id="seccion-notas">
-            <h2>Calificaciones (Historial de Notas)</h2>
+                    <div class="form-grid">
+                        <div class="campo">
+                            <label for="input-prog-nombre">Nombre</label>
+                            <input type="text" id="input-prog-nombre" name="nombre" placeholder="Ej. Análisis y Desarrollo" required />
+                        </div>
+                        <div class="campo">
+                            <label for="input-prog-codigo">Código</label>
+                            <input type="text" id="input-prog-codigo" name="codigo" placeholder="Ej. ADSO" required />
+                        </div>
+                        <div class="campo">
+                            <label for="input-prog-nivel">Nivel</label>
+                            <select id="input-prog-nivel" name="nivel" required>
+                                <option value="Técnico">Técnico</option>
+                                <option value="Tecnólogo">Tecnólogo</option>
+                                <option value="Especialización">Especialización</option>
+                            </select>
+                        </div>
+                        <div class="campo">
+                            <label for="input-prog-duracion">Duración (meses)</label>
+                            <input type="number" id="input-prog-duracion" name="duracion" min="1" max="60" placeholder="Ej. 24" required />
+                        </div>
+                        <div class="campo">
+                            <label for="input-prog-estado">Estado</label>
+                            <select id="input-prog-estado" name="estado">
+                                <option value="true">Activo</option>
+                                <option value="false">Inactivo</option>
+                            </select>
+                        </div>
+                    </div>
 
-            <form id="form-calificacion" class="formulario">
-                <h3 id="titulo-form-calificacion">Registrar calificación</h3>
-                <input type="hidden" id="input-calificacion-id" />
+                    <div class="form-acciones">
+                        <button type="submit" id="btn-submit-programa">Registrar</button>
+                        <button type="button" id="btn-cancelar-programa" class="btn-secundario oculto">Cancelar</button>
+                    </div>
+                </form>
 
-                <label for="select-calif-matricula">Matrícula (Aprendiz - Curso)</label>
-                <select id="select-calif-matricula" name="matriculaId" required>
-                    <option value="">-- Seleccione --</option>
-                </select>
-
-                <label for="input-calif-nota">Nota (0.0 - 5.0)</label>
-                <input type="number" id="input-calif-nota" name="nota" min="0" max="5" step="0.1" required />
-
-                <label for="input-calif-observacion">Observación</label>
-                <input type="text" id="input-calif-observacion" name="observacion" required />
-
-                <label for="input-calif-fecha">Fecha</label>
-                <input type="date" id="input-calif-fecha" name="fecha" required />
-
-                <div class="form-acciones">
-                    <button type="submit" id="btn-submit-calificacion">Registrar</button>
-                    <button type="button" id="btn-cancelar-calificacion" class="btn-secundario oculto">Cancelar</button>
+                <div class="tabla-responsive">
+                    <table class="tabla">
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Código</th>
+                                <th>Nivel</th>
+                                <th>Duración (meses)</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla-programas"></tbody>
+                    </table>
                 </div>
-            </form>
+            </section>
 
-            <div class="tabla-responsive">
-                <table class="tabla">
-                    <thead>
-                        <tr>
-                            <th>Aprendiz</th>
-                            <th>Curso</th>
-                            <th>Nota</th>
-                            <th>Observación</th>
-                            <th>Fecha</th>
-                            <th>Acciones</th>
-                        </tr>
-                    </thead>
-                    <tbody id="tabla-calificaciones"></tbody>
-                </table>
-            </div>
-        </section>
+            <!-- ==================== CURSOS ==================== -->
+            <section id="seccion-cursos" class="tab-panel">
+                <div class="section-header">
+                    <h2>Cursos</h2>
+                </div>
 
-    </main>
+                <form id="form-curso" class="formulario">
+                    <h3 id="titulo-form-curso" class="form-titulo">Registrar curso</h3>
+                    <input type="hidden" id="input-curso-id" />
+
+                    <div class="form-grid">
+                        <div class="campo">
+                            <label for="input-curso-nombre">Nombre</label>
+                            <input type="text" id="input-curso-nombre" name="nombre" placeholder="Ej. Fundamentos de Java" required />
+                        </div>
+                        <div class="campo">
+                            <label for="input-curso-descripcion">Descripción</label>
+                            <input type="text" id="input-curso-descripcion" name="descripcion" placeholder="Breve descripción" required />
+                        </div>
+                        <div class="campo">
+                            <label for="input-curso-horas">Intensidad horaria (horas)</label>
+                            <input type="number" id="input-curso-horas" name="horas" min="1" max="1000" placeholder="Ej. 60" required />
+                        </div>
+                        <div class="campo">
+                            <label for="select-curso-instructor">Instructor</label>
+                            <select id="select-curso-instructor" name="instructorId" required>
+                                <option value="">-- Seleccione --</option>
+                            </select>
+                        </div>
+                        <div class="campo">
+                            <label for="input-curso-estado">Estado</label>
+                            <select id="input-curso-estado" name="estado">
+                                <option value="Disponible">Disponible</option>
+                                <option value="No disponible">No disponible</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-acciones">
+                        <button type="submit" id="btn-submit-curso">Registrar</button>
+                        <button type="button" id="btn-cancelar-curso" class="btn-secundario oculto">Cancelar</button>
+                    </div>
+                </form>
+
+                <div class="tabla-responsive">
+                    <table class="tabla">
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Descripción</th>
+                                <th>Horas</th>
+                                <th>Instructor</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla-cursos"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- ==================== MATRÍCULAS ==================== -->
+            <section id="seccion-matriculas" class="tab-panel">
+                <div class="section-header">
+                    <h2>Matrículas</h2>
+                </div>
+
+                <form id="form-matricula" class="formulario">
+                    <h3 id="titulo-form-matricula" class="form-titulo">Registrar matrícula</h3>
+                    <input type="hidden" id="input-matricula-id" />
+
+                    <div class="form-grid">
+                        <div class="campo">
+                            <label for="select-aprendiz">Aprendiz</label>
+                            <select id="select-aprendiz" name="aprendizId" required>
+                                <option value="">-- Seleccione --</option>
+                            </select>
+                        </div>
+                        <div class="campo">
+                            <label for="select-curso">Curso</label>
+                            <select id="select-curso" name="cursoId" required>
+                                <option value="">-- Seleccione --</option>
+                            </select>
+                        </div>
+                        <div class="campo">
+                            <label for="input-matricula-fecha">Fecha de matrícula</label>
+                            <input type="date" id="input-matricula-fecha" name="fechaMatricula" required />
+                        </div>
+                        <div class="campo">
+                            <label for="input-matricula-estado">Estado</label>
+                            <select id="input-matricula-estado" name="estado">
+                                <option value="Matriculado">Matriculado</option>
+                                <option value="Retirado">Retirado</option>
+                                <option value="Finalizado">Finalizado</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-acciones">
+                        <button type="submit" id="btn-submit-matricula">Matricular</button>
+                        <button type="button" id="btn-cancelar-matricula" class="btn-secundario oculto">Cancelar</button>
+                    </div>
+                </form>
+
+                <div class="tabla-responsive">
+                    <table class="tabla">
+                        <thead>
+                            <tr>
+                                <th>Aprendiz</th>
+                                <th>Curso</th>
+                                <th>Fecha de matrícula</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla-matriculas"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- ==================== CALIFICACIONES ==================== -->
+            <section id="seccion-notas" class="tab-panel">
+                <div class="section-header">
+                    <h2>Calificaciones</h2>
+                </div>
+
+                <form id="form-calificacion" class="formulario">
+                    <h3 id="titulo-form-calificacion" class="form-titulo">Registrar calificación</h3>
+                    <input type="hidden" id="input-calificacion-id" />
+
+                    <div class="form-grid">
+                        <div class="campo">
+                            <label for="select-calif-matricula">Matrícula (Aprendiz - Curso)</label>
+                            <select id="select-calif-matricula" name="matriculaId" required>
+                                <option value="">-- Seleccione --</option>
+                            </select>
+                        </div>
+                        <div class="campo">
+                            <label for="input-calif-nota">Nota (0.0 - 5.0)</label>
+                            <input type="number" id="input-calif-nota" name="nota" min="0" max="5" step="0.1" placeholder="Ej. 4.5" required />
+                        </div>
+                        <div class="campo">
+                            <label for="input-calif-observacion">Observación</label>
+                            <input type="text" id="input-calif-observacion" name="observacion" placeholder="Ej. Excelente desempeño" required />
+                        </div>
+                        <div class="campo">
+                            <label for="input-calif-fecha">Fecha</label>
+                            <input type="date" id="input-calif-fecha" name="fecha" required />
+                        </div>
+                    </div>
+
+                    <div class="form-acciones">
+                        <button type="submit" id="btn-submit-calificacion">Registrar</button>
+                        <button type="button" id="btn-cancelar-calificacion" class="btn-secundario oculto">Cancelar</button>
+                    </div>
+                </form>
+
+                <div class="tabla-responsive">
+                    <table class="tabla">
+                        <thead>
+                            <tr>
+                                <th>Aprendiz</th>
+                                <th>Curso</th>
+                                <th>Nota</th>
+                                <th>Observación</th>
+                                <th>Fecha</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla-calificaciones"></tbody>
+                    </table>
+                </div>
+            </section>
+
+        </main>
+    </div>
 
     <script src="js/api.js"></script>
     <script src="js/ui.js"></script>

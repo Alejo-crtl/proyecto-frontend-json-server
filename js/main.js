@@ -31,6 +31,125 @@ function normalizarId(valor) {
   return valor !== '' && !Number.isNaN(Number(valor)) ? Number(valor) : valor;
 }
 
+/* ==================== VALIDACIONES ==================== */
+
+const REGEX_DOCUMENTO = /^\d{6,15}$/;
+const REGEX_TELEFONO = /^\d{7,15}$/;
+const REGEX_CORREO = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function calcularEdad(fechaStr) {
+  if (!fechaStr) return null;
+  const nacimiento = new Date(`${fechaStr}T00:00:00`);
+  if (Number.isNaN(nacimiento.getTime())) return null;
+
+  const hoy = new Date();
+  let edad = hoy.getFullYear() - nacimiento.getFullYear();
+  const mes = hoy.getMonth() - nacimiento.getMonth();
+  if (mes < 0 || (mes === 0 && hoy.getDate() < nacimiento.getDate())) {
+    edad -= 1;
+  }
+  return edad;
+}
+
+function validarAprendiz(datos, idActual) {
+  if (!REGEX_DOCUMENTO.test(datos.documento)) {
+    return 'El documento debe contener solo números (entre 6 y 15 dígitos).';
+  }
+  if (datos.nombres.length < 2 || datos.apellidos.length < 2) {
+    return 'Nombres y apellidos deben tener al menos 2 caracteres.';
+  }
+  if (!REGEX_CORREO.test(datos.correo)) {
+    return 'Ingresa un correo electrónico válido.';
+  }
+  if (!REGEX_TELEFONO.test(datos.telefono)) {
+    return 'El teléfono debe contener solo números (entre 7 y 15 dígitos).';
+  }
+  const edad = calcularEdad(datos.fechaNacimiento);
+  if (edad === null || edad < 0) {
+    return 'La fecha de nacimiento no puede ser futura.';
+  }
+  if (edad < 14 || edad > 100) {
+    return `La edad del aprendiz debe estar entre 14 y 100 años (calculada: ${edad} años).`;
+  }
+  if (datos.ciudad.length < 2) {
+    return 'Ingresa una ciudad válida.';
+  }
+  const duplicado = estadoApp.aprendices.find(
+    (a) => a.documento === datos.documento && String(a.id) !== String(idActual)
+  );
+  if (duplicado) {
+    return 'Ya existe un aprendiz registrado con ese documento.';
+  }
+  return null;
+}
+
+function validarInstructor(datos, idActual) {
+  if (!REGEX_DOCUMENTO.test(datos.documento)) {
+    return 'El documento del instructor debe tener entre 6 y 15 dígitos numéricos.';
+  }
+  if (datos.nombres.length < 2 || datos.apellidos.length < 2) {
+    return 'Nombres y apellidos del instructor deben tener al menos 2 caracteres.';
+  }
+  if (!REGEX_CORREO.test(datos.correo)) {
+    return 'Ingresa un correo electrónico válido para el instructor.';
+  }
+  if (datos.especialidad.length < 2) {
+    return 'Ingresa una especialidad válida.';
+  }
+  const duplicado = estadoApp.instructores.find(
+    (i) => i.documento === datos.documento && String(i.id) !== String(idActual)
+  );
+  if (duplicado) {
+    return 'Ya existe un instructor registrado con ese documento.';
+  }
+  return null;
+}
+
+function validarPrograma(datos, idActual) {
+  if (datos.nombre.length < 2 || datos.codigo.length < 2) {
+    return 'Nombre y código del programa deben tener al menos 2 caracteres.';
+  }
+  if (Number.isNaN(datos.duracion) || datos.duracion < 1 || datos.duracion > 60) {
+    return 'La duración del programa debe estar entre 1 y 60 meses.';
+  }
+  const duplicado = estadoApp.programas.find(
+    (p) => p.codigo.toLowerCase() === datos.codigo.toLowerCase() && String(p.id) !== String(idActual)
+  );
+  if (duplicado) {
+    return 'Ya existe un programa con ese código.';
+  }
+  return null;
+}
+
+function validarCurso(datos) {
+  if (datos.nombre.length < 2 || datos.descripcion.length < 5) {
+    return 'El nombre y la descripción del curso son demasiado cortos.';
+  }
+  if (Number.isNaN(datos.horas) || datos.horas < 1 || datos.horas > 1000) {
+    return 'La intensidad horaria debe estar entre 1 y 1000 horas.';
+  }
+  if (!datos.instructorId) {
+    return 'Selecciona un instructor para el curso.';
+  }
+  return null;
+}
+
+function validarMatricula(payload, idActual) {
+  if (!payload.aprendizId || !payload.cursoId) {
+    return 'Selecciona un aprendiz y un curso.';
+  }
+  const duplicada = estadoApp.matriculas.find(
+    (m) =>
+      String(m.aprendizId) === String(payload.aprendizId) &&
+      String(m.cursoId) === String(payload.cursoId) &&
+      String(m.id) !== String(idActual)
+  );
+  if (duplicada) {
+    return 'Este aprendiz ya está matriculado en el curso seleccionado.';
+  }
+  return null;
+}
+
 /* ==================== CARGA GLOBAL ==================== */
 
 async function cargarTodo(mostrarExito = false) {
@@ -67,6 +186,15 @@ async function cargarTodo(mostrarExito = false) {
     llenarSelectCursos(cursos);
     llenarSelectMatriculas(matriculas, aprendicesTodos, cursos);
 
+    actualizarContadoresTabs({
+      aprendices: aprendices.length,
+      instructores: instructores.length,
+      programas: programas.length,
+      cursos: cursos.length,
+      matriculas: matriculas.length,
+      calificaciones: calificaciones.length
+    });
+
     if (mostrarExito) {
       mostrarMensaje(mensajePorEstado(200), 'exito');
     }
@@ -82,8 +210,9 @@ async function manejarSubmitAprendiz(evento) {
 
   try {
     const { id, ...datos } = leerFormularioAprendiz();
-    if (!datos.documento || !datos.nombres || !datos.apellidos) {
-      mostrarMensaje('Completa los campos obligatorios.', 'error');
+    const errorValidacion = validarAprendiz(datos, id);
+    if (errorValidacion) {
+      mostrarMensaje(errorValidacion, 'error');
       return;
     }
 
@@ -91,11 +220,6 @@ async function manejarSubmitAprendiz(evento) {
       await actualizarAprendiz(id, datos);
       mostrarMensaje(mensajePorEstado(200), 'exito');
     } else {
-      const existentes = await buscarAprendizPorDocumento(datos.documento);
-      if (existentes.length > 0) {
-        mostrarMensaje('El documento ya está registrado.', 'error');
-        return;
-      }
       await crearAprendiz(datos);
       mostrarMensaje(mensajePorEstado(201), 'exito');
     }
@@ -137,8 +261,9 @@ async function manejarSubmitInstructor(evento) {
 
   try {
     const { id, ...datos } = leerFormularioInstructor();
-    if (!datos.documento || !datos.nombres || !datos.apellidos) {
-      mostrarMensaje('Completa los campos obligatorios del instructor.', 'error');
+    const errorValidacion = validarInstructor(datos, id);
+    if (errorValidacion) {
+      mostrarMensaje(errorValidacion, 'error');
       return;
     }
 
@@ -176,8 +301,9 @@ async function manejarSubmitPrograma(evento) {
 
   try {
     const { id, ...datos } = leerFormularioPrograma();
-    if (!datos.nombre || !datos.codigo || !datos.duracion) {
-      mostrarMensaje('Completa los campos obligatorios del programa.', 'error');
+    const errorValidacion = validarPrograma(datos, id);
+    if (errorValidacion) {
+      mostrarMensaje(errorValidacion, 'error');
       return;
     }
 
@@ -215,8 +341,9 @@ async function manejarSubmitCurso(evento) {
 
   try {
     const { id, ...datos } = leerFormularioCurso();
-    if (!datos.nombre || !datos.descripcion || !datos.horas || !datos.instructorId) {
-      mostrarMensaje('Completa los campos obligatorios del curso.', 'error');
+    const errorValidacion = validarCurso(datos);
+    if (errorValidacion) {
+      mostrarMensaje(errorValidacion, 'error');
       return;
     }
 
@@ -254,17 +381,18 @@ async function manejarSubmitMatricula(evento) {
 
   try {
     const { id, aprendizId, cursoId, fechaMatricula, estado } = leerFormularioMatricula();
-    if (!aprendizId || !cursoId) {
-      mostrarMensaje('Selecciona un aprendiz y un curso.', 'error');
-      return;
-    }
-
     const payload = {
       aprendizId: normalizarId(aprendizId),
       cursoId: normalizarId(cursoId),
       fechaMatricula,
       estado
     };
+
+    const errorValidacion = validarMatricula(payload, id);
+    if (errorValidacion) {
+      mostrarMensaje(errorValidacion, 'error');
+      return;
+    }
 
     if (id) {
       await actualizarMatricula(id, payload);
@@ -357,6 +485,17 @@ document.addEventListener('DOMContentLoaded', () => {
   const hoy = new Date().toISOString().slice(0, 10);
   setValor('input-matricula-fecha', hoy);
   setValor('input-calif-fecha', hoy);
+
+  // Navegación por pestañas
+  document.querySelectorAll('.tab-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const targetId = btn.dataset.tab;
+      document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('activo'));
+      document.querySelectorAll('.tab-panel').forEach((p) => p.classList.remove('activo'));
+      btn.classList.add('activo');
+      document.getElementById(targetId)?.classList.add('activo');
+    });
+  });
 
   cargarTodo(true);
 
