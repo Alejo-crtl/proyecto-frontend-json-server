@@ -61,18 +61,6 @@
       "estado": "Inactivo",
       "documento": "1009998887",
       "id": "-D_hF2vkzew"
-    },
-    {
-      "documento": "1077227759",
-      "nombres": "Beimar Alejandro",
-      "apellidos": "Rocha Suarez",
-      "correo": "alejandro11022007@gmail.com",
-      "telefono": "3107580261",
-      "fechaNacimiento": "2007-02-11",
-      "ciudad": "Neiva",
-      "estado": "Activo",
-      "eliminado": false,
-      "id": "ib-4Lv5JHJk"
     }
   ],
   "instructores": [
@@ -149,13 +137,6 @@
       "cursoId": 3,
       "fechaMatricula": "2026-11-04",
       "estado": "Retirado"
-    },
-    {
-      "aprendizId": "ib-4Lv5JHJk",
-      "cursoId": 2,
-      "fechaMatricula": "2026-12-09",
-      "estado": "Matriculado",
-      "id": "0e5h7Ui8C8o"
     }
   ],
   "calificaciones": [

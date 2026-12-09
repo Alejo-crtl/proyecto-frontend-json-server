@@ -1,3 +1,4 @@
+
 const API_URL = 'http://localhost:3000';
 
 async function peticionFetch(endpoint, opciones = {}) {
@@ -44,14 +45,6 @@ async function crearAprendiz(datosAprendiz) {
   });
 }
 
-async function actualizarAprendiz(id, datosAprendiz) {
-  return peticionFetch(`/aprendices/${id}`, {
-    method: 'PATCH',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(datosAprendiz)
-  });
-}
-
 async function actualizarEstadoAprendiz(id, nuevoEstado) {
   return peticionFetch(`/aprendices/${id}`, {
     method: 'PATCH',
@@ -71,85 +64,17 @@ async function eliminarAprendiz(id) {
   });
 }
 
-/* ==================== INSTRUCTORES ==================== */
-async function getInstructores() {
-  return peticionFetch('/instructores');
-}
-
-async function crearInstructor(datosInstructor) {
-  return peticionFetch('/instructores', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(datosInstructor)
-  });
-}
-
-async function actualizarInstructor(id, datosInstructor) {
-  return peticionFetch(`/instructores/${id}`, {
-    method: 'PATCH',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(datosInstructor)
-  });
-}
-
-async function eliminarInstructor(id) {
-  return peticionFetch(`/instructores/${id}`, {
-    method: 'DELETE'
-  });
-}
-
-/* ==================== PROGRAMAS ==================== */
-async function getProgramas() {
-  return peticionFetch('/programas');
-}
-
-async function crearPrograma(datosPrograma) {
-  return peticionFetch('/programas', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(datosPrograma)
-  });
-}
-
-async function actualizarPrograma(id, datosPrograma) {
-  return peticionFetch(`/programas/${id}`, {
-    method: 'PATCH',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(datosPrograma)
-  });
-}
-
-async function eliminarPrograma(id) {
-  return peticionFetch(`/programas/${id}`, {
-    method: 'DELETE'
-  });
-}
-
-/* ==================== CURSOS ==================== */
+/* ==================== OFERTA ACADÉMICA ==================== */
 async function getCursos() {
   return peticionFetch('/cursos');
 }
 
-async function crearCurso(datosCurso) {
-  return peticionFetch('/cursos', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(datosCurso)
-  });
+async function getProgramas() {
+  return peticionFetch('/programas');
 }
 
-async function actualizarCurso(id, datosCurso) {
-  return peticionFetch(`/cursos/${id}`, {
-    method: 'PATCH',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(datosCurso)
-  });
-}
-
-async function eliminarCurso(id) {
-  return peticionFetch(`/cursos/${id}`, {
-    method: 'DELETE'
-  });
+async function getInstructores() {
+  return peticionFetch('/instructores');
 }
 
 /* ==================== MATRÍCULAS ==================== */
@@ -165,43 +90,7 @@ async function crearMatricula(datosMatricula) {
   });
 }
 
-async function actualizarMatricula(id, datosMatricula) {
-  return peticionFetch(`/matriculas/${id}`, {
-    method: 'PATCH',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(datosMatricula)
-  });
-}
-
-async function eliminarMatricula(id) {
-  return peticionFetch(`/matriculas/${id}`, {
-    method: 'DELETE'
-  });
-}
-
 /* ==================== CALIFICACIONES ==================== */
 async function getCalificaciones() {
   return peticionFetch('/calificaciones');
-}
-
-async function crearCalificacion(datosCalificacion) {
-  return peticionFetch('/calificaciones', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(datosCalificacion)
-  });
-}
-
-async function actualizarCalificacion(id, datosCalificacion) {
-  return peticionFetch(`/calificaciones/${id}`, {
-    method: 'PATCH',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(datosCalificacion)
-  });
-}
-
-async function eliminarCalificacion(id) {
-  return peticionFetch(`/calificaciones/${id}`, {
-    method: 'DELETE'
-  });
 }
