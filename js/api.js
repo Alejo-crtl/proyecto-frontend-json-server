@@ -23,8 +23,9 @@ async function peticionFetch(endpoint, opciones = {}) {
 }
 
 /* ==================== APRENDICES ==================== */
-async function getAprendices() {
-  return peticionFetch('/aprendices');
+async function getAprendices(incluirEliminados = false) {
+  const aprendices = await peticionFetch('/aprendices');
+  return incluirEliminados ? aprendices : aprendices.filter((a) => !a.eliminado);
 }
 
 async function getAprendizPorId(id) {
@@ -32,14 +33,15 @@ async function getAprendizPorId(id) {
 }
 
 async function buscarAprendizPorDocumento(documento) {
-  return peticionFetch(`/aprendices?documento=${encodeURIComponent(documento)}`);
+  const aprendices = await peticionFetch(`/aprendices?documento=${encodeURIComponent(documento)}`);
+  return aprendices.filter((a) => !a.eliminado);
 }
 
 async function crearAprendiz(datosAprendiz) {
   return peticionFetch('/aprendices', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(datosAprendiz)
+    body: JSON.stringify({ ...datosAprendiz, eliminado: false })
   });
 }
 
@@ -52,7 +54,14 @@ async function actualizarEstadoAprendiz(id, nuevoEstado) {
 }
 
 async function eliminarAprendiz(id) {
-  return peticionFetch(`/aprendices/${id}`, { method: 'DELETE' });
+  return peticionFetch(`/aprendices/${id}`, {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      eliminado: true,
+      fechaEliminacion: new Date().toISOString()
+    })
+  });
 }
 
 /* ==================== OFERTA ACADÉMICA ==================== */

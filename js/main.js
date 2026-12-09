@@ -147,7 +147,7 @@ async function cargarCalificaciones() {
     const [calificaciones, matriculas, aprendices, cursos] = await Promise.all([
       getCalificaciones(),
       getMatriculas(),
-      getAprendices(),
+      getAprendices(true),
       getCursos()
     ]);
     renderTablaCalificaciones(calificaciones, matriculas, aprendices, cursos);
