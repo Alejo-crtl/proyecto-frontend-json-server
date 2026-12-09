@@ -11,6 +11,9 @@ body {
     color: #222;
     line-height: 1.5;
     padding: 1.5rem;
+    max-width: 1280px;
+    margin: 0 auto;
+    overflow-x: hidden;
 }
 
 header {
@@ -92,8 +95,15 @@ section h3 {
 }
 
 /* ===== Tablas ===== */
+.tabla-responsive {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
 .tabla {
     width: 100%;
+    min-width: 600px;
     border-collapse: collapse;
     font-size: 0.92rem;
 }
@@ -226,4 +236,102 @@ section h3 {
 
 .nav-secciones a:hover {
     background: #d2e3fc;
+}
+
+/* ===== Adaptación Responsiva ===== */
+.formulario input,
+.formulario select {
+    width: 100%;
+}
+
+.tabla td:last-child {
+    white-space: nowrap;
+}
+
+/* Tablets y pantallas medianas */
+@media (max-width: 768px) {
+    body {
+        padding: 1rem;
+    }
+
+    header h1 {
+        font-size: 1.4rem;
+    }
+
+    main {
+        gap: 1.25rem;
+    }
+
+    section {
+        padding: 1rem;
+    }
+
+    .formulario {
+        max-width: 100%;
+    }
+
+    .nav-secciones a {
+        flex: 1 1 auto;
+        text-align: center;
+        padding: 0.45rem 0.6rem;
+    }
+
+    .tabla {
+        font-size: 0.86rem;
+    }
+
+    .tabla th,
+    .tabla td {
+        padding: 0.45rem 0.5rem;
+    }
+}
+
+/* Móviles pequeños */
+@media (max-width: 480px) {
+    body {
+        padding: 0.65rem;
+    }
+
+    header h1 {
+        font-size: 1.25rem;
+    }
+
+    header p {
+        font-size: 0.88rem;
+    }
+
+    section {
+        padding: 0.85rem;
+        border-radius: 6px;
+    }
+
+    section h2 {
+        font-size: 1.1rem;
+    }
+
+    .form-acciones {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .formulario button {
+        width: 100%;
+        padding: 0.65rem 1rem;
+    }
+
+    .nav-secciones {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .btn-accion {
+        padding: 0.35rem 0.55rem;
+        font-size: 0.8rem;
+        margin-bottom: 0.2rem;
+    }
+
+    #btn-probar-404 {
+        width: 100%;
+        padding: 0.6rem;
+    }
 }
