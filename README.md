@@ -2,8 +2,24 @@
 
 Cliente web (HTML, CSS, JavaScript) que consume una API REST simulada con json-server.
 
-## Colecciones
-programas, aprendices, instructores, cursos, matriculas, calificaciones.
+## Colecciones y Funcionalidades (Rúbricas)
+- **Gestión de Aprendices (`GET`, `POST`, `PATCH`, `DELETE` lógico)**: tabla con documento, nombre completo, ciudad y estado; registro validando documento único; alternar estado `Activo`/`Inactivo`; eliminación previa confirmación.
+- **Oferta Académica (`GET`)**: visualización de cursos (intensidad horaria e instructor) y programas (duración).
+- **Proceso de Matrícula (`POST`)**: formulario con listas desplegables dinámicas de aprendices y cursos, evitando matrículas duplicadas.
+- **Historial de Notas (`GET`)**: listado de calificaciones con resaltado de notas bajas (`< 3.0`).
+
+## Validaciones Implementadas
+- **Aprendices**: edad entre **14 y 100 años** (no se permiten fechas futuras), documento numérico (6 a 15 dígitos) sin duplicados, teléfono numérico (7 a 15 dígitos), correo electrónico válido y longitud mínima en nombres, apellidos y ciudad.
+- **Matrículas**: evita matricular al mismo aprendiz dos veces en el mismo curso.
+
+### ¿Por qué se validan las edades de los aprendices?
+1. **Reglas de negocio académicas**: en programas de formación técnica y tecnológica (como el SENA), la edad mínima de ingreso suele ser de 14 años.
+2. **Integridad y calidad de los datos**: evita errores de digitación (fechas futuras, año actual o edades imposibles) en `db.json`.
+3. **Consistencia en reportes**: garantiza cálculos de edad reales y confiables.
+
+## Interfaz y Diseño Responsivo
+- **Navegación por pestañas con contadores** para mostrar cada módulo sin sobrecargar visualmente al usuario.
+- **Formularios compactos en cuadrícula (`form-grid`)**, **badges de estado** y **tablas responsivas** adaptadas a escritorio, tablet y móvil.
 
 ## Cómo ejecutar
 

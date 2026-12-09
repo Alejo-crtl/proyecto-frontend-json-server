@@ -15,6 +15,52 @@ function mensajePorEstado(status) {
   }
 }
 
+/* ==================== VALIDACIONES ==================== */
+
+const REGEX_DOCUMENTO = /^\d{6,15}$/;
+const REGEX_TELEFONO = /^\d{7,15}$/;
+const REGEX_CORREO = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function calcularEdad(fechaStr) {
+  if (!fechaStr) return null;
+  const nacimiento = new Date(`${fechaStr}T00:00:00`);
+  if (Number.isNaN(nacimiento.getTime())) return null;
+
+  const hoy = new Date();
+  let edad = hoy.getFullYear() - nacimiento.getFullYear();
+  const mes = hoy.getMonth() - nacimiento.getMonth();
+  if (mes < 0 || (mes === 0 && hoy.getDate() < nacimiento.getDate())) {
+    edad -= 1;
+  }
+  return edad;
+}
+
+function validarAprendiz(datos) {
+  if (!REGEX_DOCUMENTO.test(datos.documento)) {
+    return 'El documento debe contener solo números (entre 6 y 15 dígitos).';
+  }
+  if (datos.nombres.length < 2 || datos.apellidos.length < 2) {
+    return 'Nombres y apellidos deben tener al menos 2 caracteres.';
+  }
+  if (!REGEX_CORREO.test(datos.correo)) {
+    return 'Ingresa un correo electrónico válido.';
+  }
+  if (!REGEX_TELEFONO.test(datos.telefono)) {
+    return 'El teléfono debe contener solo números (entre 7 y 15 dígitos).';
+  }
+  const edad = calcularEdad(datos.fechaNacimiento);
+  if (edad === null || edad < 0) {
+    return 'La fecha de nacimiento no puede ser futura.';
+  }
+  if (edad < 14 || edad > 100) {
+    return `La edad del aprendiz debe estar entre 14 y 100 años (calculada: ${edad} años).`;
+  }
+  if (datos.ciudad.length < 2) {
+    return 'Ingresa una ciudad válida.';
+  }
+  return null;
+}
+
 /* ==================== APRENDICES ==================== */
 
 async function cargarAprendices(mostrarExito = false) {
@@ -34,8 +80,9 @@ async function manejarRegistroAprendiz(evento) {
 
   try {
     const datos = leerFormularioAprendiz();
-    if (!datos.documento || !datos.nombres || !datos.apellidos) {
-      mostrarMensaje('Completa los campos obligatorios.', 'error');
+    const errorValidacion = validarAprendiz(datos);
+    if (errorValidacion) {
+      mostrarMensaje(errorValidacion, 'error');
       return;
     }
 
@@ -90,6 +137,7 @@ async function cargarOfertaAcademica() {
     ]);
     renderTablaCursos(cursos, instructores);
     renderTablaProgramas(programas);
+    actualizarContadorTab('count-oferta', cursos.length + programas.length);
   } catch (e) {
     mostrarMensaje(mensajePorEstado(e.status), 'error');
   }
@@ -126,6 +174,15 @@ async function manejarRegistroMatricula(evento) {
     const cursoId = Number.isNaN(Number(datos.cursoId))
       ? datos.cursoId
       : Number(datos.cursoId);
+
+    const matriculas = await getMatriculas();
+    const duplicada = matriculas.some(
+      (m) => String(m.aprendizId) === String(aprendizId) && String(m.cursoId) === String(cursoId)
+    );
+    if (duplicada) {
+      mostrarMensaje('Este aprendiz ya está matriculado en el curso seleccionado.', 'error');
+      return;
+    }
 
     await crearMatricula({
       aprendizId,
@@ -173,6 +230,17 @@ async function probar404() {
 /* ==================== INICIALIZACIÓN ==================== */
 
 document.addEventListener('DOMContentLoaded', () => {
+  // Navegación por pestañas
+  document.querySelectorAll('.tab-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const targetId = btn.dataset.tab;
+      document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('activo'));
+      document.querySelectorAll('.tab-panel').forEach((p) => p.classList.remove('activo'));
+      btn.classList.add('activo');
+      document.getElementById(targetId)?.classList.add('activo');
+    });
+  });
+
   cargarAprendices(true);
   cargarOfertaAcademica();
   cargarDatosParaMatricula();

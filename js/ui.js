@@ -26,6 +26,23 @@ function mostrarMensaje(texto, tipo = 'exito') {
   }, 4000);
 }
 
+function renderBadgeEstado(estado) {
+  const texto = typeof estado === 'boolean' ? (estado ? 'Activo' : 'Inactivo') : String(estado ?? '');
+  const normalizado = texto.toLowerCase();
+  let clase = 'badge-info';
+  if (['activo', 'disponible', 'matriculado'].includes(normalizado)) {
+    clase = 'badge-ok';
+  } else if (['inactivo', 'no disponible', 'retirado'].includes(normalizado)) {
+    clase = 'badge-inactivo';
+  }
+  return `<span class="badge ${clase}">${esc(texto)}</span>`;
+}
+
+function actualizarContadorTab(id, valor) {
+  const el = document.getElementById(id);
+  if (el) el.textContent = String(valor);
+}
+
 /* ==================== APRENDICES ==================== */
 
 function leerFormularioAprendiz() {
@@ -51,12 +68,14 @@ function renderTablaAprendices(aprendices) {
   const tbody = document.getElementById('tabla-aprendices');
   if (!tbody) return;
 
+  actualizarContadorTab('count-aprendices', aprendices.length);
+
   tbody.innerHTML = aprendices.map((a) => `
     <tr>
       <td>${esc(a.documento)}</td>
       <td>${esc(a.nombres)} ${esc(a.apellidos)}</td>
       <td>${esc(a.ciudad)}</td>
-      <td>${esc(a.estado)}</td>
+      <td>${renderBadgeEstado(a.estado)}</td>
       <td>
         <button type="button" class="btn-accion btn-estado" data-id="${esc(a.id)}" data-estado="${esc(a.estado)}">
           Cambiar Estado
@@ -88,7 +107,7 @@ function renderTablaCursos(cursos, instructores) {
         <td>${esc(curso.descripcion)}</td>
         <td>${esc(intensidad)}</td>
         <td>${esc(nombreInstructor)}</td>
-        <td>${esc(curso.estado)}</td>
+        <td>${renderBadgeEstado(curso.estado)}</td>
       </tr>
     `;
   }).join('');
@@ -98,21 +117,15 @@ function renderTablaProgramas(programas) {
   const tbody = document.getElementById('tabla-programas');
   if (!tbody) return;
 
-  tbody.innerHTML = programas.map((programa) => {
-    const estadoTexto = typeof programa.estado === 'boolean'
-      ? (programa.estado ? 'Activo' : 'Inactivo')
-      : programa.estado;
-
-    return `
-      <tr>
-        <td>${esc(programa.nombre)}</td>
-        <td>${esc(programa.codigo)}</td>
-        <td>${esc(programa.nivel)}</td>
-        <td>${esc(programa.duracion)}</td>
-        <td>${esc(estadoTexto)}</td>
-      </tr>
-    `;
-  }).join('');
+  tbody.innerHTML = programas.map((programa) => `
+    <tr>
+      <td>${esc(programa.nombre)}</td>
+      <td>${esc(programa.codigo)}</td>
+      <td>${esc(programa.nivel)}</td>
+      <td>${esc(programa.duracion)}</td>
+      <td>${renderBadgeEstado(programa.estado)}</td>
+    </tr>
+  `).join('');
 }
 
 /* ==================== MATRÍCULAS ==================== */
@@ -159,6 +172,8 @@ function limpiarFormularioMatricula() {
 function renderTablaCalificaciones(calificaciones, matriculas, aprendices, cursos) {
   const tbody = document.getElementById('tabla-calificaciones');
   if (!tbody) return;
+
+  actualizarContadorTab('count-calificaciones', calificaciones.length);
 
   tbody.innerHTML = calificaciones.map((calificacion) => {
     const matricula = matriculas.find((m) => String(m.id) === String(calificacion.matriculaId));
